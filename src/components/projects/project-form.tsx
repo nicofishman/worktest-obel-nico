@@ -79,7 +79,12 @@ export function ProjectForm({ initialData }: ProjectFormProps) {
         throw new Error("Error al guardar el proyecto");
       }
 
-      router.push("/dashboard");
+      // Redirigir según si es creación o edición
+      if (initialData) {
+        router.push(`/dashboard/projects/${initialData.id}`);
+      } else {
+        router.push("/dashboard/projects");
+      }
       router.refresh();
     } catch (err) {
       setError("Ocurrió un error. Intenta nuevamente.");

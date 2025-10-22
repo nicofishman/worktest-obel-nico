@@ -21,7 +21,6 @@ export async function GET(
         expenses: {
           include: {
             category: true,
-            staff: true,
           },
         },
       },

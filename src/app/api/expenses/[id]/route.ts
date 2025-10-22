@@ -20,7 +20,6 @@ export async function GET(
       include: {
         project: true,
         category: true,
-        staff: true,
         attachments: true,
       },
     });
