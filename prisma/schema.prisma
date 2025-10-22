@@ -1,0 +1,126 @@
+// This is your Prisma schema file,
+// learn more about it in the docs: https://pris.ly/d/prisma-schema
+
+// Looking for ways to speed up your queries, or scale easily with your serverless or edge functions?
+// Try Prisma Accelerate: https://pris.ly/cli/accelerate-init
+
+generator client {
+  provider = "prisma-client"
+  output   = "../generated/prisma"
+}
+
+datasource db {
+  url = env("DATABASE_URL")
+  provider = "postgresql"
+}
+
+model User {
+  email String @id @unique
+  name String
+  password String
+  role UserRole
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  @@map("users")
+}
+
+model Project {
+  id String @id @default(uuid())
+  name String
+  description String
+
+  startingDate DateTime
+  endingDate DateTime
+  
+  estimatedBudget Float
+
+  countries String[]
+  continent String?
+
+  expenses Expense[]
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+  @@map("projects")
+}
+
+model Staff {
+  id String @id @default(uuid())
+  name String
+  dni String @unique
+  email String @unique
+  cbu String
+
+  expenses Expense[]
+  
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+  @@map("staff")
+}
+
+model Category {
+  id String @id @default(uuid())
+  name String @unique
+  description String?
+
+  isSystem Boolean @default(false)
+
+  expenses Expense[]
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+  @@map("categories")
+}
+
+model Expense {
+  id String @id @default(uuid())
+  projectId String
+  categoryId String
+  staffId String?
+
+  amount Float
+  currency String @default("USD")
+  date DateTime
+  description String
+  status ExpenseStatus @default(DRAFT)
+  managerComment String?
+  
+
+  project Project @relation(fields: [projectId], references: [id], onDelete: Cascade)
+  category Category @relation(fields: [categoryId], references: [id])
+  staff Staff? @relation(fields: [staffId], references: [id])
+  attachments ExpenseAttachment[]
+  
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+  @@map("expenses")
+}
+
+model ExpenseAttachment {
+  id String @id @default(uuid())
+  expenseId String
+  filename String
+  url String
+  mimeType String
+  size Int
+  createdAt DateTime @default(now())
+
+  expense Expense @relation(fields: [expenseId], references: [id], onDelete: Cascade)
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+  @@map("expense_attachments")
+}
+
+enum UserRole {
+  PROJECT_MANAGER
+  MANAGER
+}
+
+enum ExpenseStatus {
+  DRAFT
+  SUBMITTED
+  APPROVED
+  REJECTED
+}
