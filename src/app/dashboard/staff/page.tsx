@@ -9,6 +9,8 @@ import { CreateStaffDialog } from "@/components/staff/create-staff-dialog";
 export default async function StaffPage() {
   const session = await auth();
 
+  const isProjectManager = session?.user.role === "PROJECT_MANAGER";
+
   const staff = await prisma.staff.findMany({
     orderBy: { createdAt: "desc" },
   });
@@ -22,15 +24,17 @@ export default async function StaffPage() {
             Gestiona los miembros del equipo
           </p>
         </div>
-        <CreateStaffDialog>
-          <Button>
-            <Plus className="mr-2 h-4 w-4" />
-            Nuevo Staff
-          </Button>
-        </CreateStaffDialog>
+        {isProjectManager && (
+          <CreateStaffDialog>
+            <Button>
+              <Plus className="mr-2 h-4 w-4" />
+              Nuevo Staff
+            </Button>
+          </CreateStaffDialog>
+        )}
       </div>
 
-      <StaffTable staff={staff} />
+      <StaffTable staff={staff} isProjectManager={isProjectManager} />
     </div>
   );
 }

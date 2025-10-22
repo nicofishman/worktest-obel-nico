@@ -18,9 +18,10 @@ import { Staff } from "@/prisma/client";
 
 interface StaffTableProps {
   staff: Staff[];
+  isProjectManager: boolean;
 }
 
-export function StaffTable({ staff }: StaffTableProps) {
+export function StaffTable({ staff, isProjectManager }: StaffTableProps) {
   const [deleteStaffId, setDeleteStaffId] = useState<string | null>(null);
   const [editStaff, setEditStaff] = useState<Staff | null>(null);
 
@@ -42,7 +43,9 @@ export function StaffTable({ staff }: StaffTableProps) {
               <TableHead>DNI</TableHead>
               <TableHead>Email</TableHead>
               <TableHead>CBU</TableHead>
-              <TableHead className="text-right">Acciones</TableHead>
+              {isProjectManager && (
+                <TableHead className="text-right">Acciones</TableHead>
+              )}
             </TableRow>
           </TableHeader>
           <TableBody>
@@ -64,25 +67,26 @@ export function StaffTable({ staff }: StaffTableProps) {
                     {member.cbu}
                   </p>
                 </TableCell>
-                <TableCell></TableCell>
-                <TableCell className="text-right">
-                  <div className="flex justify-end gap-2">
-                    <Button
-                      variant="ghost"
-                      size="icon"
-                      onClick={() => setEditStaff(member)}
-                    >
-                      <Pencil className="h-4 w-4" />
-                    </Button>
-                    <Button
-                      variant="ghost"
-                      size="icon"
-                      onClick={() => setDeleteStaffId(member.id)}
-                    >
-                      <Trash2 className="h-4 w-4" />
-                    </Button>
-                  </div>
-                </TableCell>
+                {isProjectManager && (
+                  <TableCell className="text-right">
+                    <div className="flex justify-end gap-2">
+                      <Button
+                        variant="ghost"
+                        size="icon"
+                        onClick={() => setEditStaff(member)}
+                      >
+                        <Pencil className="h-4 w-4" />
+                      </Button>
+                      <Button
+                        variant="ghost"
+                        size="icon"
+                        onClick={() => setDeleteStaffId(member.id)}
+                      >
+                        <Trash2 className="h-4 w-4" />
+                      </Button>
+                    </div>
+                  </TableCell>
+                )}
               </TableRow>
             ))}
           </TableBody>

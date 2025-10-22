@@ -10,9 +10,9 @@ import { ProjectExpensesList } from "@/components/projects/project-expenses-list
 import { es } from "date-fns/locale";
 
 interface ProjectDetailPageProps {
-  params: {
+  params: Promise<{
     id: string;
-  };
+  }>;
 }
 
 export default async function ProjectDetailPage({
@@ -22,7 +22,7 @@ export default async function ProjectDetailPage({
   const isProjectManager = session?.user.role === "PROJECT_MANAGER";
 
   const project = await prisma.project.findUnique({
-    where: { id: params.id },
+    where: { id: (await params).id },
     include: {
       expenses: {
         include: {

@@ -34,7 +34,7 @@ export default async function Login() {
           <Label htmlFor="email">Email</Label>
           <Input name="email" id="email" />
           <Label htmlFor="password">Password</Label>
-          <Input name="password" id="password" />
+          <Input name="password" type="password" id="password" />
           <Button type="submit">Sign In</Button>
         </form>
       </div>

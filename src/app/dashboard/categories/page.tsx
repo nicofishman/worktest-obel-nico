@@ -8,11 +8,7 @@ import { CreateCategoryDialog } from "@/components/categories/create-category-di
 
 export default async function CategoriesPage() {
   const session = await auth();
-
-  if (session?.user.role !== "PROJECT_MANAGER") {
-    redirect("/dashboard");
-  }
-
+  const isProjectManager = session?.user.role === "PROJECT_MANAGER";
   const categories = await prisma.category.findMany({
     orderBy: { createdAt: "desc" },
     include: {
@@ -31,15 +27,20 @@ export default async function CategoriesPage() {
             Gestiona las categorías de gastos
           </p>
         </div>
-        <CreateCategoryDialog>
-          <Button>
-            <Plus className="mr-2 h-4 w-4" />
-            Nueva Categoría
-          </Button>
-        </CreateCategoryDialog>
+        {isProjectManager && (
+          <CreateCategoryDialog>
+            <Button>
+              <Plus className="mr-2 h-4 w-4" />
+              Nueva Categoría
+            </Button>
+          </CreateCategoryDialog>
+        )}
       </div>
 
-      <CategoriesTable categories={categories} />
+      <CategoriesTable
+        categories={categories}
+        isProjectManager={isProjectManager}
+      />
     </div>
   );
 }

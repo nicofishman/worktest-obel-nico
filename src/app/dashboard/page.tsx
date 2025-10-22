@@ -18,8 +18,8 @@ export default async function DashboardPage() {
               status: "SUBMITTED",
             },
       }),
-      isProjectManager ? prisma.staff.count() : Promise.resolve(0),
-      isProjectManager ? prisma.category.count() : Promise.resolve(0),
+      prisma.staff.count(),
+      prisma.category.count(),
     ]);
 
   const stats = [
@@ -46,7 +46,7 @@ export default async function DashboardPage() {
       value: staffCount,
       icon: Users,
       description: "Miembros del equipo",
-      show: isProjectManager,
+      show: true,
       href: "/dashboard/staff",
     },
     {
@@ -54,7 +54,7 @@ export default async function DashboardPage() {
       value: categoriesCount,
       icon: Tag,
       description: "Categorías de gastos",
-      show: isProjectManager,
+      show: true,
       href: "/dashboard/categories",
     },
   ];

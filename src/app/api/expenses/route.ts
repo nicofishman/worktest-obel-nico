@@ -13,7 +13,6 @@ export async function POST(request: Request) {
 
     const body = await request.json();
     const validatedData = expenseSchema.parse(body);
-
     const expense = await prisma.expense.create({
       data: {
         ...validatedData,

@@ -18,9 +18,13 @@ import { type Expense, type Category } from "@/prisma/client";
 
 interface CategoriesTableProps {
   categories: (Category & { _count: { expenses: number } })[];
+  isProjectManager: boolean;
 }
 
-export function CategoriesTable({ categories }: CategoriesTableProps) {
+export function CategoriesTable({
+  categories,
+  isProjectManager,
+}: CategoriesTableProps) {
   const [deleteCategoryId, setDeleteCategoryId] = useState<string | null>(null);
   const [editCategory, setEditCategory] = useState<Category | null>(null);
 
@@ -42,7 +46,9 @@ export function CategoriesTable({ categories }: CategoriesTableProps) {
               <TableHead>Descripción</TableHead>
               <TableHead>Gastos</TableHead>
               <TableHead>Tipo</TableHead>
-              <TableHead className="text-right">Acciones</TableHead>
+              {isProjectManager && (
+                <TableHead className="text-right">Acciones</TableHead>
+              )}
             </TableRow>
           </TableHeader>
           <TableBody>
@@ -73,26 +79,28 @@ export function CategoriesTable({ categories }: CategoriesTableProps) {
                     <Badge variant="outline">Personalizada</Badge>
                   )}
                 </TableCell>
-                <TableCell className="text-right">
-                  <div className="flex justify-end gap-2">
-                    <Button
-                      variant="ghost"
-                      size="icon"
-                      onClick={() => setEditCategory(category)}
-                    >
-                      <Pencil className="h-4 w-4" />
-                    </Button>
-                    {!category.isSystem && (
+                {isProjectManager && (
+                  <TableCell className="text-right">
+                    <div className="flex justify-end gap-2">
                       <Button
                         variant="ghost"
                         size="icon"
-                        onClick={() => setDeleteCategoryId(category.id)}
+                        onClick={() => setEditCategory(category)}
                       >
-                        <Trash2 className="h-4 w-4" />
+                        <Pencil className="h-4 w-4" />
                       </Button>
-                    )}
-                  </div>
-                </TableCell>
+                      {!category.isSystem && (
+                        <Button
+                          variant="ghost"
+                          size="icon"
+                          onClick={() => setDeleteCategoryId(category.id)}
+                        >
+                          <Trash2 className="h-4 w-4" />
+                        </Button>
+                      )}
+                    </div>
+                  </TableCell>
+                )}
               </TableRow>
             ))}
           </TableBody>

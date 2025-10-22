@@ -67,11 +67,17 @@ export function ExpenseForm({
     setIsLoading(true);
     setError(null);
 
+    if (data.amount === 0) {
+      setError("El monto debe ser mayor a 0");
+      setIsLoading(false);
+      return;
+    }
+
     try {
-      const url = initialData
+      const url = initialData?.id
         ? `/api/expenses/${initialData.id}`
         : "/api/expenses";
-      const method = initialData ? "PUT" : "POST";
+      const method = initialData?.id ? "PUT" : "POST";
 
       const response = await fetch(url, {
         method,
