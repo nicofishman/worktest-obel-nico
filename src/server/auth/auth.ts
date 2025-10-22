@@ -30,14 +30,20 @@ export const { handlers, auth, signIn, signOut } = NextAuth({
             email: email,
           },
         });
+
+        console.log(user);
+
         if (!user) throw new Error("Usuario no encontrado");
         if (!(await compare(password as string, user.password)))
           throw new Error("Contraseña incorrecta");
+
         return {
-          ...user,
-          emailVerified: user.emailVerified
-            ? new Date(user.emailVerified)
-            : null,
+          id: user.id,
+          name: user.name,
+          email: user.email,
+          role: user.role,
+          emailVerified: user.emailVerified,
+          image: user.image,
         };
       },
     },
@@ -51,6 +57,7 @@ export const { handlers, auth, signIn, signOut } = NextAuth({
           email: user.email,
           emailVerified: user.emailVerified,
           role: user.role,
+          image: user.image,
         };
       } else {
         session.user = {
